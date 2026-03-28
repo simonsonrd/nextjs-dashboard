@@ -7,8 +7,8 @@ import {
   CurrencyDollarIcon,
   UserCircleIcon,
 } from '@heroicons/react/24/outline';
-import Link from 'next/link';
 import { Button } from '@/app/ui/button';
+import LoadingLink from '@/app/ui/loading-link';
 
 export default function EditInvoiceForm({
   invoice,
@@ -107,12 +107,13 @@ export default function EditInvoiceForm({
         </fieldset>
       </div>
       <div className="mt-6 flex justify-end gap-4">
-        <Link
-          href="/dashboard/invoices"
+        <LoadingLink
+          href="/ui/invoices"
           className="flex h-10 items-center rounded-lg bg-gray-100 px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-200"
+          spinnerClassName="h-4 w-4 text-gray-500"
         >
           Cancel
-        </Link>
+        </LoadingLink>
         <Button type="submit">Edit Invoice</Button>
       </div>
     </form>
